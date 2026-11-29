@@ -150,24 +150,16 @@
     <!-- CARRERA MÁNAGER -->
     <section id="viewManager" class="main-view panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <h2>Modo Carrera Mánager</h2>
+        <h2>Modo Carrera Mánager Pro</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn" onclick="App.switchMainTab('viewPlayer', document.querySelectorAll('.nav-tabs .tab-btn')[2])">Cambiar a Jugador</button>
-          <select id="mgrSaveSelect" style="width:auto;" onchange="CareerEngine.switchSave(this.value)"></select>
+          <select id="mgrSaveSelect" style="width:auto;" onchange="CareerPro.switchSlot(this.value)"></select>
         </div>
       </div>
       <div class="grid-3" style="margin-bottom:14px;background:rgba(0,0,0,0.25);padding:12px;border-radius:12px;">
         <input id="mgrUser" type="text" placeholder="Tu nombre (ej: Benito)" />
-        <input id="mgrNat" type="text" placeholder="Nacionalidad (ej: Perú)" />
-        <input id="mgrAge" type="number" value="35" placeholder="Edad" />
-        <select id="mgrStyle">
-          <option value="Gegenpressing">Ofensivo Gegenpressing</option>
-          <option value="Tiki-Taka">Posesión Tiki-Taka</option>
-          <option value="Catenaccio">Defensivo Catenaccio</option>
-          <option value="Contragolpe">Contragolpe Letal</option>
-        </select>
-        <select id="mgrClub"></select>
-        <button class="btn btn-gold" onclick="CareerEngine.createManagerSave()">+ Nueva Partida Mánager</button>
+        <select id="mgrClubSelect"></select>
+        <button class="btn btn-gold" onclick="CareerPro.createNewCareer()">+ Nueva Partida Mánager</button>
       </div>
       <div id="managerActive"></div>
     </section>
@@ -267,6 +259,8 @@
   </div>
 
   <script src="data_futbol.js"></script>
+  <script src="career_db.js"></script>
+  <script src="career_pro.js"></script>
   <script src="career_engine.js"></script>
   <script src="penaltis.js"></script>
   <script src="app.js"></script>
