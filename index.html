@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame — Herramienta y portal web optimizado para España." />
+  <link rel="canonical" href="https://futboldeoro.pages.dev/" />
+  <meta property="og:title" content="FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame" />
+  <meta property="og:description" content="FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame — Herramienta y portal web optimizado para España." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame" />
+  <meta name="twitter:description" content="FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame — Herramienta y portal web optimizado para España." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame", "url": "https://futboldeoro.pages.dev", "description": "FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame — Herramienta y portal web optimizado para España.", "inLanguage": "es-ES"}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">🏆 FUTBOLDEORO <small>Stadium Broadcast</small></div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="App.switchMainTab('viewMini', this)">🎮 Minijuegos</button>
+        <button class="tab-btn" onclick="App.switchMainTab('viewMini', document.querySelectorAll('.nav-tabs .tab-btn')[0]);App.switchMiniTab('miniPen', document.getElementById('subBtnPen'))">⚽ Penaltis</button>
+        <button class="tab-btn" onclick="App.switchMainTab('viewManager', this)">📋 Carrera Mánager</button>
+        <button class="tab-btn" onclick="App.switchMainTab('viewPlayer', this)">⚽ Carrera Jugador</button>
+        <button class="tab-btn" onclick="App.switchMainTab('viewRank', this)">🏆 Rankings</button>
+      </nav>
+      <div class="top-actions">
+        <button id="muteBtn" class="btn">🔊 Sonido</button>
+        <button id="legendTopBtn" class="btn btn-gold" onclick="App.openLegendModal()">👑 LEYENDA</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ad-banner-slot">ESPACIO RESERVADO GOOGLE ADSENSE (Responsive)</div>
+    <div id="crazyEventBox" class="hidden"></div>
+
+    <!-- MINIJUEGOS -->
+    <section id="viewMini" class="main-view panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="subtabs" style="margin-bottom:0;flex:1;">
+          <button id="subBtnTray" class="tab-btn active" onclick="App.switchMiniTab('miniTray', this)">1. Trayectoria</button>
+          <button id="subBtnOnce" class="tab-btn" onclick="App.switchMiniTab('miniOnce', this)">2. Once Histórico</button>
+          <button id="subBtnGrid" class="tab-btn" onclick="App.switchMiniTab('miniGrid', this)">3. Grid 3x3</button>
+          <button id="subBtnHL" class="tab-btn" onclick="App.switchMiniTab('miniHL', this)">4. Higher/Lower</button>
+          <button id="subBtnPen" class="tab-btn" onclick="App.switchMiniTab('miniPen', this)">5. ⚽ Penaltis</button>
+        </div>
+        <button id="infToggleBtn" class="btn btn-gold btn-wide-mob" onclick="App.toggleInfinite()">📅 Modo Diario (Infinito)</button>
+      </div>
+
+      <!-- 1. Trayectoria Oculta -->
+      <div id="miniTray" class="mini-view">
+        <h2>Adivina el futbolista por su trayectoria</h2>
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <div id="trayClubs" class="tray-chips"></div>
+            <div id="trayHints" style="margin:8px 0;"></div>
+            <input id="traySearch" type="text" placeholder="Escribe el nombre del jugador..." oninput="App.autocomplete('traySearch','trayAc','App.guessTrayectoria')" />
+            <div id="trayAc" class="autocomplete-list"></div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button class="btn btn-wide-mob" onclick="App.extraHintTray()">💡 Pista Extra (País / Posición)</button>
+              <button class="btn btn-green btn-wide-mob" onclick="App.copyShare(App.tray.log, 'Trayectoria')">📋 Copiar Resultado WhatsApp</button>
+            </div>
+          </div>
+          <div id="trayResult" style="display:flex;justify-content:center;align-items:center;"></div>
+        </div>
+      </div>
+
+      <!-- 2. Once Inicial -->
+      <div id="miniOnce" class="mini-view hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 id="onceTitle" style="font-size:1.1rem;">Once Inicial Histórico</h2>
+          <button class="btn btn-green btn-wide-mob" onclick="App.copyShare(App.once.emojis, 'Once Histórico')">📋 Copiar Resultado WhatsApp</button>
+        </div>
+        <div class="pitch-wrap">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none" style="width:100%;height:100%;opacity:0.45;">
+            <rect x="10" y="10" width="380" height="280" fill="none" stroke="#FFF" stroke-width="2"/>
+            <line x1="10" y1="150" x2="390" y2="150" stroke="#FFF" stroke-width="2"/>
+            <circle cx="200" cy="150" r="36" fill="none" stroke="#FFF" stroke-width="2"/>
+            <rect x="115" y="10" width="170" height="52" fill="none" stroke="#FFF" stroke-width="2"/>
+            <rect x="115" y="238" width="170" height="52" fill="none" stroke="#FFF" stroke-width="2"/>
+          </svg>
+          <div id="onceNodes"></div>
+        </div>
+        <div id="onceSearchBox" style="max-width:480px;margin:14px auto 0;background:rgba(0,0,0,0.35);padding:12px;border-radius:12px;border:1px solid var(--gold-border);">
+          <p id="onceHintLabel" style="font-size:0.82rem;color:var(--gold-light);margin-bottom:6px;">Toca cualquier posición en el campo o busca un titular:</p>
+          <input id="onceSearch" type="text" placeholder="Escribe un titular del equipo..." oninput="App.autocomplete('onceSearch','onceAc','App.guessOnce')" />
+          <div id="onceAc" class="autocomplete-list"></div>
+        </div>
+      </div>
+
+      <!-- 3. Grid 3x3 -->
+      <div id="miniGrid" class="mini-view hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2>Grid 3×3 de Fútbol</h2>
+          <button class="btn btn-green btn-wide-mob" onclick="App.copyShare(App.grid.cells.map(c=>c?'🟩':'⬜'), 'Grid 3x3')">📋 Copiar Resultado WhatsApp</button>
+        </div>
+        <div id="ticGrid" class="tic-grid"></div>
+        <div id="gridPicker" class="hidden" style="max-width:480px;margin:12px auto;background:rgba(0,0,0,0.45);padding:12px;border-radius:12px;border:1px solid var(--gold-border);">
+          <p id="gridPrompt" style="font-size:0.86rem;color:var(--gold);margin-bottom:6px;"></p>
+          <input id="gridSearch" type="text" placeholder="Buscar futbolista válido..." oninput="App.autocomplete('gridSearch','gridAc','App.pickGridPlayer')" />
+          <div id="gridAc" class="autocomplete-list"></div>
+        </div>
+      </div>
+
+      <!-- 4. Higher or Lower -->
+      <div id="miniHL" class="mini-view hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div>
+            <h2>¿Quién tiene más?</h2>
+            <div id="hlStats" class="stat-font" style="font-size:0.86rem;color:var(--gold-light);"></div>
+          </div>
+          <select id="hlMode" style="width:auto;min-width:210px;" onchange="App.initHigherLower()">
+            <option value="goals">⚽ Goles Oficiales en Carrera</option>
+            <option value="titles">🏆 Títulos Oficiales Ganados</option>
+          </select>
+        </div>
+        <div id="hlArena" class="hl-arena"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:10px auto 0;">
+          <button class="btn btn-green" style="min-height:48px;" onclick="App.guessHL('more')">▲ MÁS</button>
+          <button class="btn btn-red" style="min-height:48px;" onclick="App.guessHL('less')">▼ MENOS</button>
+        </div>
+      </div>
+
+      <!-- 5. Penaltis (Flick Penalty) -->
+      <div id="miniPen" class="mini-view hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2>⚽ Lanzamiento de Penaltis</h2>
+            <div id="penHud" class="stat-font" style="font-size:0.86rem;color:var(--gold-light);"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="PenaltisGame.setMode('sudden')">🔥 Muerte Súbita</button>
+            <button class="btn" onclick="PenaltisGame.setMode('cup')">🏆 Tanda de 5</button>
+          </div>
+        </div>
+        <div style="max-width:480px;margin:0 auto;text-align:center;">
+          <p id="penMsg" style="font-size:0.88rem;color:var(--gold-light);margin-bottom:8px;font-weight:600;">Desliza desde el balón hacia la portería</p>
+          <canvas id="penaltyCanvas" width="480" height="360" style="width:100%;max-width:480px;border-radius:12px;border:2px solid var(--gold-border);touch-action:none;cursor:crosshair;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARRERA MÁNAGER -->
+    <section id="viewManager" class="main-view panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2>Modo Carrera Mánager</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="App.switchMainTab('viewPlayer', document.querySelectorAll('.nav-tabs .tab-btn')[2])">Cambiar a Jugador</button>
+          <select id="mgrSaveSelect" style="width:auto;" onchange="CareerEngine.switchSave(this.value)"></select>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:14px;background:rgba(0,0,0,0.25);padding:12px;border-radius:12px;">
+        <input id="mgrUser" type="text" placeholder="Tu nombre (ej: Benito)" />
+        <input id="mgrNat" type="text" placeholder="Nacionalidad (ej: Perú)" />
+        <input id="mgrAge" type="number" value="35" placeholder="Edad" />
+        <select id="mgrStyle">
+          <option value="Gegenpressing">Ofensivo Gegenpressing</option>
+          <option value="Tiki-Taka">Posesión Tiki-Taka</option>
+          <option value="Catenaccio">Defensivo Catenaccio</option>
+          <option value="Contragolpe">Contragolpe Letal</option>
+        </select>
+        <select id="mgrClub"></select>
+        <button class="btn btn-gold" onclick="CareerEngine.createManagerSave()">+ Nueva Partida Mánager</button>
+      </div>
+      <div id="managerActive"></div>
+    </section>
+
+    <!-- CARRERA JUGADOR -->
+    <section id="viewPlayer" class="main-view panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2>Modo Carrera Jugador</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="App.switchMainTab('viewManager', document.querySelectorAll('.nav-tabs .tab-btn')[1])">Cambiar a Mánager</button>
+          <select id="plrSaveSelect" style="width:auto;" onchange="CareerEngine.switchSave(this.value)"></select>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:14px;background:rgba(0,0,0,0.25);padding:12px;border-radius:12px;">
+        <input id="plrUser" type="text" placeholder="Nombre del futbolista" />
+        <input id="plrNat" type="text" placeholder="País" />
+        <select id="plrPos"><option>DEL</option><option>MED</option><option>DEF</option><option>POR</option></select>
+        <input id="plrDorsal" type="number" value="10" placeholder="Dorsal" />
+        <select id="plrClub"></select>
+        <button class="btn btn-gold" onclick="CareerEngine.createPlayerSave()">+ Crear Futbolista</button>
+      </div>
+      <div id="playerActive"></div>
+    </section>
+
+    <!-- RANKINGS & HALL OF FAME (DUAL: LIGA GRATUITA + SALÓN LEYENDA) -->
+    <section id="viewRank" class="main-view panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h2>🏆 Rankings Oficiales</h2>
+        <div class="subtabs" style="margin-bottom:0;">
+          <button id="rankTabFree" class="tab-btn active" onclick="CareerEngine.switchRankTab('free', this)">⚽ Liga Gratuita (100% Gratis)</button>
+          <button id="rankTabLegend" class="tab-btn" onclick="CareerEngine.switchRankTab('legend', this)">👑 Salón LEYENDA (0,99 €)</button>
+        </div>
+      </div>
+
+      <div id="rankFreeView">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <input id="freeNickInput" type="text" placeholder="Tu apodo para la Liga Gratuita..." style="flex:1;min-width:180px;" />
+          <button class="btn btn-green btn-wide-mob" onclick="CareerEngine.registerFreeScore()">✅ Registrar mi Récord Gratis</button>
+          <button class="btn btn-wide-mob" onclick="CareerEngine.exportRecordCode()">📲 Exportar WhatsApp</button>
+          <button class="btn btn-wide-mob" onclick="CareerEngine.importRecordCode()">📥 Importar Amigo</button>
+        </div>
+        <div class="table-scroll sticky-col">
+          <table><thead><tr><th>#</th><th>Jugador</th><th>Penaltis</th><th>Retos Diarios</th><th>Goles Carrera</th><th>Títulos</th></tr></thead>
+          <tbody id="rankFreeBody"></tbody></table>
+        </div>
+      </div>
+
+      <div id="rankLegendView" class="hidden">
+        <div class="grid-2">
+          <div>
+            <h3>1. Prestigio Total Histórico</h3>
+            <div class="table-scroll sticky-col">
+              <table><thead><tr><th>#</th><th>Nombre</th><th>Club</th><th>UCL/Lib</th><th>Ligas</th><th>BDO</th><th>Pts</th></tr></thead>
+              <tbody id="rankPrestigeBody"></tbody></table>
+            </div>
+          </div>
+          <div>
+            <h3>2. Máximos Goleadores (Jugador)</h3>
+            <div class="table-scroll sticky-col">
+              <table><thead><tr><th>#</th><th>Jugador</th><th>Goles</th><th>PJ</th><th>Prom</th><th>Botas</th></tr></thead>
+              <tbody id="rankGoalsBody"></tbody></table>
+            </div>
+            <h3 style="margin-top:18px;">3. Reyes de los Minijuegos</h3>
+            <div class="table-scroll sticky-col">
+              <table><thead><tr><th>#</th><th>Jugador</th><th>Mejor Racha H/L</th></tr></thead>
+              <tbody id="rankMiniBody"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR (MÓVIL < 768px) -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="bnav-btn active" onclick="App.navMobile('retos', this)"><span>🎯</span><span>Retos</span></button>
+    <button class="bnav-btn" onclick="App.navMobile('oncegrid', this)"><span>🏟️</span><span>Once</span></button>
+    <button class="bnav-btn" onclick="App.navMobile('higher', this)"><span>📊</span><span>Higher</span></button>
+    <button class="bnav-btn" onclick="App.navMobile('penaltis', this)"><span>⚽</span><span>Penaltis</span></button>
+    <button class="bnav-btn" onclick="App.navMobile('carrera', this)"><span>📋</span><span>Carrera</span></button>
+    <button class="bnav-btn" onclick="App.navMobile('ranking', this)"><span>🏆</span><span>Ranking</span></button>
+  </nav>
+
+  <!-- MODAL LEYENDA KO-FI -->
+  <div id="legendModal" class="modal-bg">
+    <div class="panel modal">
+      <h2>👑 Pase Vitalicio LEYENDA</h2>
+      <p style="font-size:0.9rem;color:var(--muted);margin:10px 0 14px;">
+        Por solo <strong>0,99 €</strong> desbloquea el <strong>Modo Infinito ilimitado</strong>, todos los clubes élite en Modo Carrera y el escudo dorado 👑 LEYENDA en el Ranking.
+      </p>
+      <a class="btn btn-gold" style="width:100%;margin-bottom:12px;" href="#" onclick="return false;"  rel="noopener">Próximamente</a>
+      <input id="legendCodeIn" type="text" placeholder="Introduce tu código (ej: ORO2026)" style="text-transform:uppercase;margin-bottom:8px;" />
+      <div id="legendErr" style="color:var(--red);font-size:0.84rem;display:none;margin-bottom:8px;">Código no válido. Revisa tu recibo de Ko-fi.</div>
+      <button class="btn btn-green" style="width:100%;" onclick="App.verifyLegendCode()">Validar Código</button>
+      <button class="btn" style="width:100%;margin-top:8px;" onclick="App.closeLegendModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="data_futbol.js"></script>
+  <script src="career_engine.js"></script>
+  <script src="penaltis.js"></script>
+  <script src="app.js"></script>
+
+<div id="imperio-legal-bar" style="margin:24px auto 12px;padding:12px 16px;max-width:1100px;font-size:12px;line-height:1.5;color:#94a3b8;border-top:1px solid rgba(148,163,184,0.2);text-align:center;">
+  <span>Aviso Legal · Política de Privacidad · Uso de Cookies técnicas.</span>
+  <span> En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</span>
+</div>
+</body>
+</html>

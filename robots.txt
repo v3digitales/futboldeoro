@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://futboldeoro.pages.dev/sitemap.xml
