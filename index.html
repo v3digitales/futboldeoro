@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2027.3" />
+  <link rel="stylesheet" href="fm26.css?v=2027.3" />
   <meta name="description" content="FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame — Herramienta y portal web optimizado para España." />
   <link rel="canonical" href="https://futboldeoro.pages.dev/" />
   <meta property="og:title" content="FutbolDeOro — Minijuegos Diarios, Modo Carrera y Hall of Fame" />
@@ -158,6 +159,7 @@
       </div>
       <div class="grid-3" style="margin-bottom:14px;background:rgba(0,0,0,0.25);padding:12px;border-radius:12px;">
         <input id="mgrUser" type="text" placeholder="Tu nombre (ej: Benito)" />
+        <select id="mgrNatSelect"></select>
         <select id="mgrClubSelect"></select>
         <button class="btn btn-gold" onclick="CareerPro.createNewCareer()">+ Nueva Partida Mánager</button>
       </div>
@@ -170,16 +172,15 @@
         <h2>Modo Carrera Jugador</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn" onclick="App.switchMainTab('viewManager', document.querySelectorAll('.nav-tabs .tab-btn')[1])">Cambiar a Mánager</button>
-          <select id="plrSaveSelect" style="width:auto;" onchange="CareerEngine.switchSave(this.value)"></select>
+          <select id="plrSaveSelect" style="width:auto;" onchange="PlayerPro.switchSlot(this.value)"></select>
         </div>
       </div>
       <div class="grid-3" style="margin-bottom:14px;background:rgba(0,0,0,0.25);padding:12px;border-radius:12px;">
-        <input id="plrUser" type="text" placeholder="Nombre del futbolista" />
-        <input id="plrNat" type="text" placeholder="País" />
-        <select id="plrPos"><option>DEL</option><option>MED</option><option>DEF</option><option>POR</option></select>
-        <input id="plrDorsal" type="number" value="10" placeholder="Dorsal" />
-        <select id="plrClub"></select>
-        <button class="btn btn-gold" onclick="CareerEngine.createPlayerSave()">+ Crear Futbolista</button>
+        <input id="plrName" type="text" placeholder="Nombre del futbolista" />
+        <select id="plrNatSelect"></select>
+        <select id="plrPosSelect"><option value="DEL">DEL</option><option value="MED">MED</option><option value="DEF">DEF</option><option value="POR">POR</option></select>
+        <select id="plrClubSelect"></select>
+        <button class="btn btn-gold" onclick="PlayerPro.createPlayer()">+ Crear Futbolista</button>
       </div>
       <div id="playerActive"></div>
     </section>
@@ -258,12 +259,13 @@
     </div>
   </div>
 
-  <script src="data_futbol.js"></script>
-  <script src="career_db.js"></script>
-  <script src="career_pro.js"></script>
-  <script src="career_engine.js"></script>
-  <script src="penaltis.js"></script>
-  <script src="app.js"></script>
+  <script src="data_futbol.js?v=2027.3"></script>
+  <script src="career_db.js?v=2027.3"></script>
+  <script src="career_pro.js?v=2027.3"></script>
+  <script src="player_pro.js?v=2027.3"></script>
+  <script src="career_engine.js?v=2027.3"></script>
+  <script src="penaltis.js?v=2027.3"></script>
+  <script src="app.js?v=2027.3"></script>
 
 <div id="imperio-legal-bar" style="margin:24px auto 12px;padding:12px 16px;max-width:1100px;font-size:12px;line-height:1.5;color:#94a3b8;border-top:1px solid rgba(148,163,184,0.2);text-align:center;">
   <span>Aviso Legal · Política de Privacidad · Uso de Cookies técnicas.</span>
