@@ -12,7 +12,7 @@
   let state = { activeSlot: "slot1", slots: { slot1: null, slot2: null, slot3: null } };
   let activeTab = "tactica";
   let selectedPlayerId = null;
-  let mktQuery = "", mktPos = "ALL", mktLeague = "ALL", mktRealistic = true, mktMode = "fichajes";
+  let mktQuery = "", mktPos = "ALL", mktLeague = "ALL", mktRealistic = true, mktMode = "fichajes", mktPage = 0;
   let sim = null;
 
   // --- Web Audio API ---
@@ -361,10 +361,11 @@
       <div class="fm-shell">
         <aside class="fm-sidebar">
           <div class="fm-club-card">
-            ${clubBadgeSVG(myClub)}
+            ${window.AvatarCreator ? window.AvatarCreator.renderSVG(save.avatar, [myClub.color, myClub.color2], "manager", 46) : clubBadgeSVG(myClub)}
             <div>
-              <div style="font-weight:700;font-size:1rem;">${myClub.name}</div>
-              <div style="font-size:0.78rem;color:#94a3b8;">${leagueObj?.flag || ""} ${leagueObj?.name || ""}</div>
+              <div style="font-weight:700;font-size:1rem;">${save.manager}</div>
+              <div style="font-size:0.78rem;color:#94a3b8;">${myClub.name} · ${leagueObj?.flag || ""}</div>
+              <button class="btn" style="padding:2px 6px;font-size:0.72rem;margin-top:3px;" onclick="CareerPro.editAvatar()">🎨 Avatar</button>
             </div>
           </div>
           <div class="fm-kpi-row" style="grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px;">
@@ -453,12 +454,15 @@
     }
 
     const all = save.clubs.filter(c => c.id !== myClub.id).flatMap(c => c.squad.map(p => ({ ...p, clubName: c.name, clubId: c.id, league: c.league })));
-    const filtered = all.filter(p =>
+    const allFiltered = all.filter(p =>
       (!mktRealistic || p.value <= Math.max(0.8, myClub.budget * 1.15)) &&
       (mktPos === "ALL" || p.pos === mktPos) &&
       (mktLeague === "ALL" || p.league === mktLeague) &&
       (!mktQuery || p.name.toLowerCase().includes(mktQuery.toLowerCase()))
-    ).slice(0, 25);
+    );
+    const totalPages = Math.max(1, Math.ceil(allFiltered.length / 30));
+    if (mktPage >= totalPages) mktPage = 0;
+    const filtered = allFiltered.slice(mktPage * 30, (mktPage + 1) * 30);
 
     return subTabs + `
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
@@ -469,6 +473,11 @@
         <label style="font-size:0.82rem;cursor:pointer;">
           <input type="checkbox" ${mktRealistic ? "checked" : ""} onchange="CareerPro.toggleRealistic(this.checked)"/> Realistas (${myClub.budget} M€)
         </label>
+        <div style="margin-left:auto;display:flex;gap:6px;align-items:center;font-size:0.82rem;">
+          <button class="btn" ${mktPage === 0 ? "disabled" : ""} onclick="CareerPro.setMktPage(${mktPage - 1})">◀ Anterior</button>
+          <span>Pág ${mktPage + 1}/${totalPages} (${allFiltered.length})</span>
+          <button class="btn" ${mktPage + 1 >= totalPages ? "disabled" : ""} onclick="CareerPro.setMktPage(${mktPage + 1})">Siguiente ▶</button>
+        </div>
       </div>
       <div style="overflow-x:auto;">
         <table>
@@ -544,7 +553,13 @@
       const pl = getClub(s, s.teamId).squad.find(p => p.id === id);
       if (pl) { pl.transferListed = !pl.transferListed; saveStorage(); render(); }
     },
-    setMktMode(m) { mktMode = m; render(); },
+    setMktMode(m) { mktMode = m; mktPage = 0; render(); },
+    setMktPage(p) { mktPage = Math.max(0, p); render(); },
+    editAvatar() {
+      const s = currentSave(); if (!s || !window.AvatarCreator) return;
+      const c = getClub(s, s.teamId);
+      window.AvatarCreator.openModal(s.avatar, "manager", [c.color, c.color2], cfg => { s.avatar = cfg; saveStorage(); render(); });
+    },
     setMktQuery(v) { mktQuery = v; render(); },
     setMktPos(v) { mktPos = v; render(); },
     toggleRealistic(v) { mktRealistic = v; render(); },

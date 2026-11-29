@@ -187,7 +187,12 @@
       <div class="fm-shell">
         <aside class="fm-sidebar">
           <div class="fm-club-card">
-            <div><div style="font-weight:700;">${s.name}</div><div style="font-size:0.78rem;color:#94a3b8;">${s.arch} · ${s.pos} · ${club.name}</div></div>
+            ${window.AvatarCreator ? window.AvatarCreator.renderSVG(s.avatar, [club.color, club.color2], "player", 46) : ""}
+            <div>
+              <div style="font-weight:700;">${s.name}</div>
+              <div style="font-size:0.78rem;color:#94a3b8;">${s.arch} · ${s.pos} · ${club.name}</div>
+              <button class="btn" style="padding:2px 6px;font-size:0.72rem;margin-top:3px;" onclick="PlayerPro.editAvatar()">🎨 Avatar</button>
+            </div>
           </div>
           <button class="fm-nav-btn ${activeTab === "perfil" ? "active" : ""}" onclick="PlayerPro.setTab('perfil')">⚡ XP-PRO & PlayStyles</button>
           <button class="fm-nav-btn ${activeTab === "vida" ? "active" : ""}" onclick="PlayerPro.setTab('vida')">🌍 Vida y Entorno (XP-LIFE)</button>
@@ -237,6 +242,11 @@
       saveStorage(); render();
     },
     acceptOffer(id) { const s = currentSave(); if (!s) return; s.clubId = id; s.offers = []; saveStorage(); render(); },
+    editAvatar() {
+      const s = currentSave(); if (!s || !window.AvatarCreator) return;
+      const club = window.CareerDB.CLUBS.find(c => c.id === s.clubId) || window.CareerDB.CLUBS[0];
+      window.AvatarCreator.openModal(s.avatar, "player", [club.color, club.color2], cfg => { s.avatar = cfg; saveStorage(); render(); });
+    },
     setTab(t) { activeTab = t; render(); }
   };
 
