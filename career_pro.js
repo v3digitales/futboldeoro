@@ -400,10 +400,14 @@
           <tbody>
             ${myClub.squad.map(p => {
               const isXI = xi.has(p.id), sel = selectedPlayerId === p.id;
+              const mIcon = p.moral >= 88 ? "😄" : p.moral >= 70 ? "🙂" : p.moral >= 50 ? "😐" : p.moral >= 35 ? "😟" : "😠";
+              const capBadge = save.captainId === p.id ? " ©️" : save.viceCaptainId === p.id ? " 🎖️" : "";
               return `<tr style="${sel ? "background:rgba(124,58,237,0.2);" : ""}">
-                <td>${isXI ? "🟢 XI" : "⚪ Sup"}</td><td><strong>${p.name}</strong></td><td>${p.pos}</td><td>${p.age}</td><td><strong>${p.ovr}</strong></td><td>${p.moral}%</td>
+                <td>${isXI ? "🟢 XI" : "⚪ Sup"}</td><td><strong>${p.name}${capBadge}</strong></td><td>${p.pos}</td><td>${p.age}</td><td><strong>${p.ovr}</strong></td>
+                <td title="${p.moralReason || "Normal"}">${mIcon} ${p.moral}%</td>
                 <td>
                   <button class="btn" onclick="CareerPro.swapSelect('${p.id}')">${sel ? "Cancelar" : "Cambiar"}</button>
+                  <button class="btn btn-gold" onclick="CareerPro.openPlayerTalk('${p.id}')">💬 Hablar</button>
                   <button class="btn" onclick="CareerPro.toggleTransferList('${p.id}')">${p.transferListed ? "En Venta" : "Vender"}</button>
                 </td>
               </tr>`;
@@ -612,6 +616,43 @@
       document.getElementById("simHalftimeBox").style.display = "none";
       sim.events.unshift(`🗣️ Charla al descanso: "${label}" (+${boost} moral).`);
       updateSimUI();
+    },
+    openPlayerTalk(id) {
+      const s = currentSave(); if (!s) return;
+      const pl = getClub(s, s.teamId).squad.find(p => p.id === id); if (!pl) return;
+      document.getElementById("plrTalkModal")?.remove();
+      const d = document.createElement("div");
+      d.id = "plrTalkModal";
+      d.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;";
+      d.innerHTML = `<div style="background:#121829;border:1px solid #7c3aed;border-radius:14px;max-width:460px;width:100%;padding:16px;color:#f3f4f6;">
+        <h3>💬 Despacho: ${pl.name} (${pl.moral}%)</h3>
+        <p style="font-size:0.85rem;color:#94a3b8;margin:6px 0 12px;">Motivo: ${pl.moralReason || "Estado normal en el vestuario"}</p>
+        <div style="display:grid;gap:8px;">
+          <button class="btn btn-green" onclick="CareerPro.applyTalk('${id}',8,'Motivado tras charla en el despacho')">Motivar y respaldar (+8% moral)</button>
+          <button class="btn btn-gold" onclick="CareerPro.applyTalk('${id}',10,'Promesa de minutos en próximos 3 partidos')">Prometer minutos (+10% moral)</button>
+          <button class="btn" onclick="CareerPro.applyTalk('${id}',-4,'Exigencia de profesionalidad')">Exigir profesionalidad</button>
+          <button class="btn" onclick="CareerPro.applyTalk('${id}',6,'Elogiado públicamente en prensa')">Elogiar en prensa (+6% moral)</button>
+          <button class="btn" onclick="CareerPro.setCaptain('${id}')">©️ Nombrar Capitán del Equipo</button>
+          <button class="btn" onclick="document.getElementById('plrTalkModal').remove()">Cerrar</button>
+        </div>
+      </div>`;
+      document.body.appendChild(d);
+    },
+    applyTalk(id, delta, reason) {
+      const s = currentSave(); if (!s) return;
+      const pl = getClub(s, s.teamId).squad.find(p => p.id === id); if (!pl) return;
+      pl.moral = Math.max(10, Math.min(100, pl.moral + delta));
+      pl.moralReason = reason;
+      saveStorage();
+      document.getElementById("plrTalkModal")?.remove();
+      render();
+    },
+    setCaptain(id) {
+      const s = currentSave(); if (!s) return;
+      s.captainId = id;
+      saveStorage();
+      document.getElementById("plrTalkModal")?.remove();
+      render();
     },
     closeSim() { if (sim && sim.timer) clearInterval(sim.timer); sim = null; document.getElementById("careerSimModal")?.remove(); render(); }
   };
