@@ -270,8 +270,23 @@
   <script src="app.js?v=2027.6"></script>
 
 <div id="imperio-legal-bar" style="margin:24px auto 12px;padding:12px 16px;max-width:1100px;font-size:12px;line-height:1.5;color:#94a3b8;border-top:1px solid rgba(148,163,184,0.2);text-align:center;">
-  <span>Aviso Legal · Política de Privacidad · Uso de Cookies técnicas.</span>
+  <span>Aviso Legal · Política de Privacidad · Uso de Cookies técnicas · <a href="#contacto" onclick="document.getElementById('v3-contact-modal').style.display='flex';return false;" style="color:#facc15;text-decoration:underline;">Contacto</a></span>
   <span> En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</span>
+</div>
+<div id="v3-contact-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#0f172a;border:1px solid #334155;border-radius:14px;max-width:440px;width:100%;padding:22px;color:#f8fafc;font-family:system-ui,sans-serif;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:16px;color:#facc15;">Contacto — V3 Digitales</strong>
+      <button type="button" onclick="document.getElementById('v3-contact-modal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">&times;</button>
+    </div>
+    <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px;">Para soporte, sugerencias, derechos RGPD o colaboraciones comerciales:</p>
+    <form onsubmit="event.preventDefault();window.location.href='mailto:v3digitales@gmail.com?subject='+encodeURIComponent('Contacto Web: '+this.asunto.value)+'&body='+encodeURIComponent(this.mensaje.value);document.getElementById('v3-contact-ok').style.display='block';">
+      <input name="asunto" required placeholder="Asunto" style="width:100%;box-sizing:border-box;padding:9px;margin-bottom:8px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;">
+      <textarea name="mensaje" required rows="3" placeholder="Tu mensaje..." style="width:100%;box-sizing:border-box;padding:9px;margin-bottom:10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;"></textarea>
+      <button type="submit" style="width:100%;padding:10px;border-radius:8px;border:none;background:#facc15;color:#0f172a;font-weight:700;cursor:pointer;">Enviar mensaje</button>
+    </form>
+    <p id="v3-contact-ok" style="display:none;font-size:12px;color:#4ade80;margin:10px 0 0;">Abriendo tu cliente de correo hacia v3digitales@gmail.com...</p>
+  </div>
 </div>
   <script data-goatcounter="https://v3digitales.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
